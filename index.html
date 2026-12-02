@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Micro-Para Lab Mock Midterm</title>
+<style>
+:root{--bg:#fff;--fg:#1c2733;--mut:#5b6b7b;--card:#f1f5f9;--acc:#1f3a5f;--acf:#fff;--ok:#1a7f45;--bad:#c0392b;--bd:#cbd5e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121820;--fg:#e6edf3;--mut:#9aa9b8;--card:#1c2530;--acc:#6ea8fe;--acf:#0b1220;--ok:#4cc77f;--bad:#ff7b6b;--bd:#33414f}}
+:root[data-theme="dark"]{--bg:#121820;--fg:#e6edf3;--mut:#9aa9b8;--card:#1c2530;--acc:#6ea8fe;--acf:#0b1220;--ok:#4cc77f;--bad:#ff7b6b;--bd:#33414f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:14px}
+h1{font-size:1.4rem;margin:.3em 0}h2{font-size:1.1rem;margin:.2em 0}
+.card{background:var(--card);border-radius:12px;padding:12px;margin:10px 0}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5}
+.row{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.t{font-variant-numeric:tabular-nums;font-size:1.3rem}.t.low{color:var(--bad)}
+button{font:inherit;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:5px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg)}
+.opt.sel{border-color:var(--acc);background:var(--acc);color:var(--acf)}
+.go{background:var(--acc);color:var(--acf);border:0;border-radius:10px;padding:12px 18px;font-weight:700;width:100%;margin-top:8px}
+input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}small,.m{color:var(--mut)}
+</style></head><body><main id="app"></main>
+<script>
+const A=(t,o,a,e)=>({t,o,a,e});
+const C=(t,a,u,e)=>({t,a,u,e,c:1});
+const S=[
+{n:"Biosafety and Lab Safety",s:150,q:[
+A("Likelihood of exposure to an agent that could cause harm (e.g., accidental release, loss of materials) is:",["Biohazard","Biosafety","Biorisk","Primary containment"],2,"Biohazard = the thing; biosafety = the rules; biorisk = the chance."),
+A("Which feature is NEW at BSL 3 compared with BSL 2?",["Hand-washing sink","Autoclave","Self-closing, double door access","Chemical shower out"],2,"Double doors and sealed penetrations appear at BSL 3. Chemical shower out is BSL 4."),
+A("Required in BSL 4 but only optional in BSL 3:",["Warning signs","Powered air purifying respirator","Controlled access","Laboratory bench"],1,"Items optional in BSL 3 (PAPR, exhaust HEPA, effluent decontamination, personal shower) are required in BSL 4."),
+A("Pathogen that usually causes serious disease but does NOT ordinarily spread person to person:",["Risk group 1","Risk group 2","Risk group 3","Risk group 4"],2,"RG3: high individual risk, low community risk."),
+A("Which statement is TRUE?",["Risk groups always equal biosafety levels","Needles and syringes go in the sharps container","Primary containment barriers are structural features of the lab","BSL 1 requires an autoclave"],1,"Primary = physical barriers like PPE; secondary = structural. Autoclave is optional at BSL 1.")]},
+{n:"Equipment",s:150,q:[
+A("Spectrophotometer absorbance for estimating bacterial turbidity is read at:",["260 nm","600-620 nm","450 nm","750 nm"],1,"600-620 nm for bacteria."),
+A("After centrifugation, cells form a pellet and the liquid above is the:",["Filtrate","Supernatant","Lysate","Precipitate"],1,"Supernatant."),
+A("Which is used on aerobic organisms to introduce air during incubation?",["Shaking incubator","Standard incubator","Water bath","Vortex mixer"],0,"Continuous shaking aerates the culture."),
+A("Standard autoclave setting for sterilizing media:",["100°C, 5 psi, 10 min","121°C, 15 psi, 15-20 min","121°C, 5 psi, 60 min","160°C, 15 psi, 20 min"],1,"121°C, 15 psi, 15-20 min."),
+A("Directs HEPA-filtered air over the work surface to create a contamination-free area:",["Autoclave","Water bath","Hot plate","Laminar flow cabinet"],3,"Laminar flow cabinet.")]},
+{n:"Microscopy",s:150,q:[
+A("Who first observed bacteria (1676) with a single-lens microscope (~300x) and called them “animalcules”?",["Hooke","Leeuwenhoek","Ruska","Knoll"],1,"Antonie van Leeuwenhoek."),
+A("Total linear magnification with a 10x ocular and the oil immersion objective:",["100x","400x","1000x","1400x"],2,"LM = eyepiece × objective = 10 × 100 = 1000x."),
+A("Bright image against a dark background; gives contrast to unstained living cells:",["Bright-field","Dark-field","Transmission EM","Fluorescence"],1,"Dark-field. Bright-field is dark image on bright background."),
+A("To view internal ultrastructure of a very thin specimen in 2D, use:",["TEM","SEM","Phase contrast","Bright-field"],0,"TEM = internal (electrons pass through); SEM = surface/3D-like."),
+A("Which is NOT proper microscope handling?",["Carry with both hands","Clean lenses with lens paper","Begin focusing on HPO","Return to low power when finished"],2,"Always begin focusing on low power.")]},
+{n:"Slide Preparation and Gram Staining",s:150,q:[
+A("Why let the flamed loop cool for a few seconds before picking up culture for a wet mount?",["Heat would kill the microorganisms","To dry the culture","To avoid air bubbles","To sterilize further"],0,"A hot loop kills the organisms you want to observe."),
+A("The coverslip for a wet mount is lowered starting at about:",["15°","45°","90°","0°"],1,"About 45°, slowly, to avoid bubbles."),
+A("In a hanging drop mount, the drop is placed on the:",["Slide center","Coverslip","Depression floor","Loop tip"],1,"Drop on the coverslip, depression slide inverted over it; petroleum jelly seals."),
+A("Correct Gram stain order:",["Safranin, iodine, alcohol, crystal violet","Crystal violet, alcohol, iodine, safranin","Crystal violet, iodine, alcohol, safranin","Iodine, crystal violet, safranin, alcohol"],2,"Primary stain, mordant, decolorizer, counterstain."),
+A("Gram’s iodine functions as the:",["Counterstain","Mordant","Decolorizer","Primary stain"],1,"Makes the dye less soluble so it adheres to the cell wall.")]},
+{n:"Bacterial and Fungal Morphology",s:150,q:[
+A("Tightly coiled, flexible bacterial shape:",["Spirillum","Spirochete","Filamentous","Budding/appendaged"],1,"Spirillum is spiral but rigid."),
+A("Tuft of flagella at BOTH ends:",["Amphitrichous","Lophotrichous","Amphilophotrichous","Peritrichous"],2,"Amphitrichous = single flagellum at both poles; amphilophotrichous = tufts at both ends."),
+A("Spores formed when hyphae break apart into individual cells:",["Blastospore","Chlamydospore","Arthrospore","Macroconidium"],2,"Arthrospore. Blastospore = budding; chlamydospore = thick-walled survival."),
+A("Mycelium whose branches resemble a comb:",["Stag-born","Pectinate","Racquet","Nodular"],1,"Pectinate."),
+A("Asexual spores produced externally, NOT enclosed in a sac, come from a:",["Sporangium","Conidiophore","Sporangiophore tip with sporangiospores","Endospore mother cell"],1,"Conidia on conidiophores; sporangiospores are inside a sporangium.")]},
+{n:"Culture Media",s:150,q:[
+A("Semi-solid media are used to observe:",["Pigmentation","Motility","Colony count","Hemolysis"],1,"Motility."),
+A("Blood agar (sheep or horse blood) is classified by nutrition as:",["Simple","Complex","Synthetic","Transport"],1,"Complex media have special ingredients for fastidious bacteria."),
+A("MacConkey agar differentiates organisms by:",["Inhibiting unwanted organisms","Color change from dyes/metabolic substrates","Adding blood or serum","Keeping organisms viable in transit"],1,"Differential media."),
+A("A medium made of pure chemicals with known composition of every component:",["Simple","Complex","Synthetic (chemically defined)","Enriched"],2,"Synthetic, used for research."),
+A("Medium with inhibitory substances that suppress unwanted organisms (e.g., Campylobacter media):",["Enriched","Selective","Differential","Transport"],1,"Selective.")]},
+{n:"Aseptic Technique and Cultural Characteristics",s:150,q:[
+A("In test tube to test tube transfer, after picking the organism from the slant:",["Flame the loop only","Flame the tube mouth, NOT the loop","Flame both","Flame neither"],1,"The loaded loop is not flamed (it would kill the organisms)."),
+A("Which pair is correct?",["Pour plate: 0.1 mL","Spread plate: 1 mL","Pour plate: 1 mL, colonies in and on the medium","Spread plate: mixed with molten agar"],2,"Pour = 1 mL with molten agar; spread = 0.1 mL on the surface."),
+A("Needle inoculation into the depth of solid/semisolid media (motility, O2 requirement):",["Streak","Serial dilution","Subculturing","Stab culture"],3,"Stab culture."),
+A("Sediment at the bottom of a broth culture suggests:",["Non-motile organism","Motile organism","Aerobe forming a pellicle","Soluble pigment"],0,"Turbidity throughout = motile."),
+A("On an agar slant, organisms covering the entire surface show which growth?",["Even","Irregular","Spreading","Filiform"],2,"Spreading.")]},
+{n:"Morphological Description (Specimen)",s:180,intro:"Specimen: 7-day culture on PDA at 25°C. Colony circular, off-white with olive green center, powdery-cottony, filamentous margin, slightly elevated. Hyphae have cross-walls. Conidiophores unbranched, wavy, septate. Conidiogenous cells at the tip and between other cells. Conidia egg-shaped (broader at one end) with an attachment scar.",q:[
+A("“Powdery-cottony” falls under which colony parameter?",["Form","Texture","Margin","Elevation"],1,"Texture = surface appearance."),
+A("Hyphae with cross-walls are:",["Coenocytic","Nonseptate","Septate","Hyaline only"],2,"Septate."),
+A("“Wavy or bending” conidiophores are described as:",["Straight","Flexuous","Branched","Clavate"],1,"Flexuous."),
+A("Egg-shaped conidia broader at one end, with attachment scar (hilum):",["Fusiform","Clavate","Ellipsoidal","Obovoid"],3,"Obovoid; ellipsoidal is plain elongated oval."),
+A("Correct order in a lab report description, and conidiogenous cell type:",["Conidia, colony, conidiophores; terminal and intercalary","Colony, conidiophores, conidiogenous cells, conidia; terminal and intercalary","Colony, conidia, conidiophores; integrated only","Conidiophores, colony, conidia; septate"],1,"Colony → conidiophores → conidiogenous cells → conidia. Tip = terminal; between cells = intercalary.")]},
+{n:"Biochemical and Antibiotic Assays",s:150,q:[
+A("Catalase test:",["3% H2O2; bubbles = positive","3% H2O2; pink = positive","Urea; bubbles = positive","10% bleach; clear zone = positive"],0,"Catalase splits H2O2 into water and O2."),
+A("Which test-enzyme pair is correct?",["Gelatin: lipase","Lipid: urease","Urea: urease","Catalase: gelatinase"],2,"Gelatin: gelatinase; lipid: lipase."),
+A("Requires O2 but at lower than atmospheric levels:",["Obligate aerobe","Microaerophile","Aerotolerant anaerobe","Facultative anaerobe"],1,"Microaerophile (e.g., S. volutans)."),
+A("In Kirby-Bauer, a clear zone around the disk means the bacteria are:",["Sensitive","Resistant","Contaminated","Non-viable lawn"],0,"Zone of inhibition = antibiotic effective."),
+A("A mutation arising with no known exposure to a mutagen is:",["Induced","Spontaneous","Conjugative","Transient"],1,"Spontaneous.")]},
+{n:"Computations: Media Preparation",s:180,intro:"Plate = 15 mL media; test tube = 5 mL. Answer in grams (2 decimals).",q:[
+C("Nutrient agar (28 g/L) for 8 plates + 12 tubes. Grams needed?",5.04,"g","8×15 + 12×5 = 180 mL; 28×180/1000 = 5.04 g"),
+C("MacConkey agar (52 g/L) for 6 plates + 15 tubes. Grams needed?",8.58,"g","90 + 75 = 165 mL; 52×165/1000 = 8.58 g"),
+C("Potato dextrose agar (39 g/L) for 14 plates + 6 tubes. Grams needed?",9.36,"g","210 + 30 = 240 mL; 39×240/1000 = 9.36 g")]},
+{n:"Computations: Micrometry",s:180,intro:"Stage micrometer: 1 div = 10 µm.",q:[
+C("Ocular and stage lines overlap at ocular 25 and stage 20 divisions. Calibration constant (µm per ocular unit)?",8,"µm/ocular unit","c = (20×10) ÷ 25 = 8"),
+C("Using that constant, a specimen spans 34 ocular units. Size in µm?",272,"µm","34 × 8 = 272 µm"),
+C("The illustration of that specimen is 5 cm. Magnification of illustration (x, 2 decimals)?",183.82,"x","5 cm = 50,000 µm; 50,000 ÷ 272 = 183.82x")]},
+{n:"Computations: Plate Counts and Dilutions",s:180,intro:"Valid counts: 25-250 colonies. Accept scientific notation like 1.5e7 or plain numbers.",q:[
+C("Spread plate (0.1 mL). 10^-3: TNTC; 10^-4: 142, 160, 148; 10^-5: 12, 15, 9. CFU/mL?",1.5e7,"CFU/mL","Only 10^-4 valid. Ave = 150; (150 × 10^4) ÷ 0.1 = 1.5×10^7"),
+C("Spread plate (0.1 mL). 10^-3: 210, 235, 270; 10^-4: 40, 35, 28. CFU/mL?",2382609,"CFU/mL","270 excluded. ΣC = 548; N1 = 2, N2 = 3; 548 ÷ {[2 + 0.3] × 10^-3} ÷ 0.1 = 2.38×10^6"),
+C("Stock rifampicin 25 mg/mL; desired 50 µg/mL in 240 mL media. Volume of stock (mL)?",0.48,"mL","25 mg/mL = 25,000 µg/mL; (25,000)(V1) = (50)(240); V1 = 0.48 mL"),
+C("Fungal colony grew from 5 mm to 68 mm in 6 days. Growth rate (mm/day)?",10.5,"mm/day","(68 − 5) ÷ 6 = 10.5")]}
+];
+let si=0,left=0,tm=null,ans={},app=document.getElementById("app");
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function ok(q,v){if(v==null||v==="")return false;if(!q.c)return v===q.a;const x=parseFloat(v);return !isNaN(x)&&Math.abs(x-q.a)<=Math.abs(q.a)*0.02}
+function start(){si=0;ans={};station()}
+function home(){app.innerHTML=`<h1>Mock Midterm: Micro-Para Lab</h1><div class="card"><b>Moving exam, Lessons 1-4.</b><br>12 stations, 2.5 min each (3 min for specimen and computation stations). Auto-advances when time runs out. No going back, like the real thing. Have a calculator and scratch paper ready.</div><button class="go" onclick="start()">Start Station 1</button>`}
+function station(){clearInterval(tm);const st=S[si];left=st.s;
+let h=`<div class="top"><div class="row"><span>Station ${si+1} of ${S.length}</span><span class="t" id="tt">${fmt(left)}</span></div><div class="bar"><i id="pb" style="width:100%"></i></div></div><h2>${st.n}</h2>`;
+if(st.intro)h+=`<div class="card">${st.intro}</div>`;
+st.q.forEach((q,i)=>{h+=`<div class="card"><b>${i+1}. ${q.t}</b>`;
+if(q.c)h+=`<input type="text" inputmode="decimal" placeholder="Answer (${q.u})" oninput="ans['${si}-${i}']=this.value" value="${ans[si+'-'+i]||''}">`;
+else q.o.forEach((o,j)=>h+=`<button class="opt ${ans[si+'-'+i]===j?'sel':''}" onclick="pick(${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`);
+h+=`</div>`});
+h+=`<button class="go" onclick="next()">${si<S.length-1?'Next station (no going back)':'Finish exam'}</button>`;
+app.innerHTML=h;window.scrollTo(0,0);
+tm=setInterval(()=>{left--;document.getElementById("tt").textContent=fmt(left);document.getElementById("tt").className="t"+(left<=30?" low":"");document.getElementById("pb").style.width=(left/st.s*100)+"%";if(left<=0)next()},1000)}
+function pick(i,j){ans[si+"-"+i]=j;document.querySelectorAll(".card")[i+(S[si].intro?1:0)].querySelectorAll(".opt").forEach((b,k)=>b.classList.toggle("sel",k===j))}
+function next(){clearInterval(tm);si++;si<S.length?station():results()}
+function results(){let tot=0,max=0,h="",sh="";
+S.forEach((st,a)=>{let p=0;let d="";st.q.forEach((q,i)=>{const v=ans[a+"-"+i],r=ok(q,v);max++;if(r){tot++;p++}
+const yours=v==null||v===""?"no answer":(q.c?v:String.fromCharCode(65+v)+". "+q.o[v]);
+const right=q.c?q.a+" "+q.u:String.fromCharCode(65+q.a)+". "+q.o[q.a];
+d+=`<div class="card"><div class="${r?'ok':'bad'}"><b>${r?'Correct':'Incorrect'}</b></div><div>${q.t}</div><small>Your answer: ${yours}<br>Key: ${right}<br>${q.e}</small></div>`});
+sh+=`<div class="row"><span>${a+1}. ${st.n}</span><span>${p}/${st.q.length}</span></div>`;h+=`<h2>Station ${a+1}: ${st.n}</h2>${d}`});
+app.innerHTML=`<h1>Score: ${tot}/${max} (${Math.round(tot/max*100)}%)</h1><div class="card">${sh}</div><button class="go" onclick="home()">Retake</button>${h}`;window.scrollTo(0,0)}
+home();
+</script></body></html>
